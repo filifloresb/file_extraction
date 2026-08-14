@@ -1,6 +1,5 @@
 # pdf_utils.py
 
-import pdfplumber
 from pdfplumber.ctm import CTM
 
 

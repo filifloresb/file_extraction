@@ -1,12 +1,22 @@
 import json
 import logging
+import os
+import time
+from pathlib import Path
 from dotenv import load_dotenv
 import pdfplumber
-from pdfplumber.ctm import CTM
 from google import genai
+from extraccion import (
+    build_extraction_output,
+    query_extraction,
+)
 from pdf_utils import extract_stamp
 from rag_core import setupRAG, queryRAG
-from config import MODEL
+
+
+OFFICE_PATH = Path("archivos/Oficio_no_8847.pdf")
+EXTRACTION_OUTPUT_PATH = Path("resultados/output.json")
+RAG_OUTPUT_PATH = Path("resultados/output_rag.json")
 
 # Documentación:
 # https://saurabh-kumar.com/python-dotenv/
@@ -19,6 +29,34 @@ load_dotenv()
 # genai.Client() detecta automáticamente GEMINI_API_KEY desde las variables de entorno.
 client = genai.Client()
 
+
+# CITATIONS=true muestra las citas devueltas por File Search.
+# Si no se define, se omiten para mantener limpia la salida.
+citations_enabled = (
+    os.getenv("CITATIONS", "false").lower() == "true"
+)
+
+
+# Documentación:
+# https://docs.python.org/3/library/json.html
+#
+# Guarda los resultados con acentos y formato legible.
+def save_json(output_path, result):
+
+    output_path.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    output_path.write_text(
+        json.dumps(
+            result,
+            ensure_ascii=False,
+            indent=2,
+        ) + "\n",
+        encoding="utf-8",
+    )
+
 # Documentación:
 # https://docs.python.org/3/library/__main__.html
 #
@@ -30,29 +68,69 @@ def main():
         # Primero procesamos únicamente
         # el oficio que queremos analizar.
         with pdfplumber.open(
-            "Archivos/Oficio_no_8847.pdf"
+            OFFICE_PATH
         ) as pdf:
 
             document_text = extract_stamp(pdf)
 
 
+        # Parte A: Gemini extrae los campos del oficio
+        # usando el prompt versionado y Structured Output.
+        extraction_start = time.perf_counter()
+
+        extraction_result, extraction_interaction = query_extraction(
+            client=client,
+            document_text=document_text,
+        )
+
+        extraction_time = (
+            time.perf_counter() - extraction_start
+        )
+
+        extraction_result = build_extraction_output(
+            extraction_result=extraction_result,
+            interaction=extraction_interaction,
+            processing_time=extraction_time,
+        )
+
+
         # Obtiene el Store existente o,
         # en la primera ejecución, crea uno.
-        store_name = setupRAG()
+        store_name = setupRAG(client)
         #testFileSearchCitations(store_name)
 
         # Ejecutamos la consulta RAG.
         rag_result, citations = queryRAG(
             document_text=document_text,
             store_name=store_name,
+            client=client,
+            include_citations=citations_enabled,
         )
 
 
-        # Documentación:
-        # https://docs.python.org/3/library/json.html
-        #
-        # ensure_ascii=False conserva correctamente
-        # acentos y caracteres en español.
+        # Guardamos los dos entregables JSON.
+        save_json(
+            EXTRACTION_OUTPUT_PATH,
+            extraction_result,
+        )
+
+        save_json(
+            RAG_OUTPUT_PATH,
+            rag_result,
+        )
+
+
+        print("\nRESULTADO EXTRACCIÓN:")
+
+        print(
+            json.dumps(
+                extraction_result,
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+
+
         print("\nRESULTADO RAG:")
 
         print(
@@ -64,18 +142,25 @@ def main():
         )
 
 
-        print(
-            "\nCITAS DEVUELTAS "
-            "POR FILE SEARCH:"
-        )
+        if citations_enabled:
 
-        print(
-            json.dumps(
-                citations,
-                ensure_ascii=False,
-                indent=2
+            print(
+                "\nCITAS DEVUELTAS "
+                "POR FILE SEARCH:"
             )
-        )
+
+            print(
+                json.dumps(
+                    citations,
+                    ensure_ascii=False,
+                    indent=2
+                )
+            )
+
+
+        print("\nArchivos generados:")
+        print(f"- {EXTRACTION_OUTPUT_PATH}")
+        print(f"- {RAG_OUTPUT_PATH}")
 
 
     except Exception:
@@ -88,46 +173,6 @@ def main():
         logging.exception(
             "Error procesando el oficio o el RAG"
         )
-
-# Documentación:
-# https://ai.google.dev/gemini-api/docs/file-search#citations
-#
-# Prueba mínima de File Search SIN Structured Output.
-# Su único propósito es comprobar si Gemini devuelve file_citation
-# cuando la respuesta es texto normal.
-def testFileSearchCitations(store_name):
-
-    interaction = client.interactions.create(
-        model=MODEL,
-
-        input=(
-            "Según la documentación disponible, "
-            "¿a qué área debe canalizarse un requerimiento PLD?"
-        ),
-
-        tools=[
-            {
-                "type": "file_search",
-                "file_search_store_names": [
-                    store_name
-                ],
-            }
-        ],
-    )
-
-    print("\nPRUEBA DE CITATIONS:")
-
-    for step in interaction.steps:
-
-        if step.type == "model_output":
-
-            for content in step.content:
-
-                print("\nRESPUESTA:")
-                print(content.text)
-
-                print("\nANNOTATIONS:")
-                print(content.annotations)
 
 # Documentación:
 # https://docs.python.org/3/library/__main__.html

@@ -1,14 +1,18 @@
 {
+  "expediente_id": "4NG3L4165",
+  "modulo": "atencion_autoridades_v1",
+  "timestamp": "2026-08-14T19:25:20.314549Z",
+  "estado": "revision_humana",
   "campos": {
     "autoridad_emisora": {
-      "valor": "Comisión Nacional Bancaria y de Valores",
-      "confidence": 0.90,
+      "valor": "COMISIÓN NACIONAL BANCARIA Y DE VALORES",
+      "confidence": 0.95,
       "fuente_pagina": 1,
-      "fuente_fragmento": "Comisión Nacional Bancaria y de Valores"
+      "fuente_fragmento": "COMISIÓN NACIONAL BANCARIA Y DE VALORES"
     },
     "numero_oficio": {
-      "valor": "DGSPP-2024-/8847",
-      "confidence": 0.80,
+      "valor": "DGSPP-2024-  /8847",
+      "confidence": 0.8,
       "fuente_pagina": 1,
       "fuente_fragmento": "OFICIO No. DGSPP-2024-  /8847"
     },
@@ -16,11 +20,11 @@
       "valor": "PLD",
       "confidence": 0.95,
       "fuente_pagina": 1,
-      "fuente_fragmento": "ASUNTO: Requerimiento de información en materia deprevención de lavado de dinero"
+      "fuente_fragmento": "Requerimiento de información en materia deprevención de lavado de dinero"
     },
     "titular_referido": {
       "valor": "ROBERTO MARTÍNEZ AGUILAR",
-      "confidence": 0.90,
+      "confidence": 0.9,
       "fuente_pagina": 1,
       "fuente_fragmento": "Titular: ROBERTO MARTÍNEZ AGUILAR / ROBERTO MARTINEZ AGUILAR"
     },
@@ -70,7 +74,7 @@
       "valor": "Dirección General de Supervisión de Procesos Preventivos",
       "confidence": 0.95,
       "fuente_pagina": 1,
-      "fuente_fragmento": "La información deberá remitirse de manera física y digital a la Dirección General deSupervisión de Procesos Preventivos"
+      "fuente_fragmento": "Dirección General deSupervisión de Procesos Preventivos"
     },
     "correo_contacto": {
       "valor": "requerimientos.pld@cnbv.gob.mx",
@@ -80,22 +84,34 @@
     },
     "funcionario_firma": {
       "valor": null,
-      "confidence": 0.30,
+      "confidence": 0.3,
       "fuente_pagina": 1,
       "fuente_fragmento": "[NOMBRE ILEGIBLE]"
     },
     "cargo_funcionario": {
       "valor": "Subdirector de Verificación de Operaciones",
-      "confidence": 0.90,
+      "confidence": 0.95,
       "fuente_pagina": 1,
       "fuente_fragmento": "Subdirector de Verificación de Operaciones"
     }
   },
   "alertas": [
-    "Número de oficio con estructura irregular: falta un número/folio antes de '/8847' y hay un espacio en blanco en su lugar (DGSPP-2024-  /8847).",
-    "El nombre del titular presenta variación menor (con y sin acento): 'ROBERTO MARTÍNEZ AGUILAR' vs 'ROBERTO MARTINEZ AGUILAR'; se seleccionó la versión más completa (con acento).",
-    "Urgencia declarada como 'alta' sin que se establezca fecha límite de respuesta explícita."
+    "Número de oficio con espacios o estructura irregular.",
+    "Variación menor en el nombre del titular (presencia/ausencia de tildes).",
+    "Urgencia declarada alta pero sin fecha límite especificada."
   ],
   "nivel_supervision": "revision_completa",
-  "razon_supervision": "El campo crítico 'numero_oficio' tiene confidence 0.80, por debajo del umbral de 0.85 requerido para campos críticos, debido a la estructura irregular del número de oficio (espacio en blanco antes de '/8847')."
+  "razon_supervision": "El campo crítico 'numero_oficio' tiene un nivel de confianza (0.80) inferior al umbral mínimo requerido para campos críticos (0.85).",
+  "metricas": {
+    "confidence_promedio": 0.8933,
+    "campos_bajo_umbral": 2,
+    "tiempo_procesamiento_seg": 22.144,
+    "tokens_input": 2581,
+    "tokens_output": 1285,
+    "costo_usd": 0.040644
+  },
+  "auditoria": {
+    "modelo_llm": "gemini-3.6-flash",
+    "version_prompt": "extraccion_autoridades_v1.0"
+  }
 }

@@ -13,6 +13,21 @@ A partir del oficio proporcionado determina:
 
 Si la evidencia recuperada es insuficiente, indícalo explícitamente.
 
+Reglas para la salida:
+
+* respuesta: conclusión breve que incluya clasificación, área interna y escalamiento.
+* documentos_consultados: incluye solamente los documentos que respaldaron la respuesta.
+* fragmentos_utilizados: copia fragmentos textuales exactos de la documentación recuperada.
+* confidence: utiliza únicamente uno de estos valores:
+  * 0.95 si existen varias evidencias directas y consistentes.
+  * 0.80 si existe una evidencia directa suficiente.
+  * 0.60 si la evidencia es parcial o ambigua.
+  * 0.30 si la evidencia es insuficiente.
+  * 0.00 si no existe evidencia.
+
+Si no existe evidencia suficiente, usa "evidencia insuficiente" en respuesta,
+no inventes documentos ni fragmentos y devuelve los arreglos vacíos.
+
 OFICIO:
 
 {{DOCUMENT_TEXT}}

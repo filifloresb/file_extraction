@@ -1,12 +1,12 @@
 import os
 from pathlib import Path
-from google import genai
 import time
 import json
-from dotenv import load_dotenv, set_key
+from dotenv import set_key
 from config import RAG_SCHEMA, REFERENCE_DOCS, ENV_FILE, MODEL
-from main import client
 
+
+RAG_PROMPT_PATH = Path("prompts/rag_prompt.txt")
 
 
 # Documentación:
@@ -20,7 +20,7 @@ from main import client
 #
 # Solo creamos el Store la primera vez.
 # Después reutilizamos su nombre guardado en .env.
-def setupRAG():
+def setupRAG(client):
 
     existing_store = os.getenv("FILE_SEARCH_STORE")
 
@@ -140,54 +140,23 @@ def setupRAG():
 # 2. File Search busca semánticamente en los 3 PDFs.
 # 3. Gemini recibe los fragmentos encontrados.
 # 4. Gemini genera la conclusión.
-def queryRAG(document_text, store_name):
+def queryRAG(
+    document_text,
+    store_name,
+    client,
+    include_citations=False,
+):
 
-    rag_prompt = f"""
-Eres un sistema de consulta documental para
-requerimientos de autoridades.
+    # El prompt se conserva como entregable separado.
+    # Así cualquier cambio en el .txt afecta la ejecución real.
+    rag_prompt = RAG_PROMPT_PATH.read_text(
+        encoding="utf-8"
+    )
 
-Usa EXCLUSIVAMENTE la documentación recuperada
-mediante File Search.
-
-No uses conocimiento externo.
-No inventes reglas.
-
-A partir del oficio proporcionado, determina:
-
-1. Qué clasificación corresponde al requerimiento.
-2. Qué área interna del banco debe atenderlo.
-3. Si la documentación establece alguna regla de
-   escalamiento o revisión humana aplicable.
-
-Reglas para la salida:
-
-- respuesta:
-  conclusión breve que incluya clasificación,
-  área interna y escalamiento.
-
-- documentos_consultados:
-  incluye solamente documentos que realmente
-  respaldaron la respuesta.
-
-- fragmentos_utilizados:
-  copia fragmentos textuales de la documentación
-  recuperada que respalden la conclusión.
-
-- confidence:
-    0.95 si existen varias evidencias directas
-         y consistentes.
-    0.80 si existe una evidencia directa suficiente.
-    0.60 si la evidencia es parcial o ambigua.
-    0.30 si la evidencia es insuficiente.
-    0.00 si no existe evidencia.
-
-Si la documentación recuperada no permite responder,
-indica "evidencia insuficiente".
-
-OFICIO:
-
-{document_text}
-"""
+    rag_prompt = rag_prompt.replace(
+        "{{DOCUMENT_TEXT}}",
+        document_text,
+    )
 
 
     # Documentación:
@@ -236,9 +205,6 @@ OFICIO:
         },
     )
 
-    print("\nINTERACTION COMPLETA:")
-    print(interaction.model_dump_json(indent=2))
-
     # Documentación:
     # https://docs.python.org/3/library/json.html
     #
@@ -249,11 +215,15 @@ OFICIO:
     )
 
 
-    # Además del JSON del modelo obtenemos
-    # las citations generadas por File Search.
-    citations = extractFileCitations(
-        interaction
-    )
+    citations = []
+
+    # La extracción de citations es opcional porque no forma
+    # parte del esquema JSON solicitado para la Parte B.
+    if include_citations:
+
+        citations = extractFileCitations(
+            interaction
+        )
 
 
     return rag_result, citations

@@ -1,0 +1,15 @@
+{
+  "respuesta": "1. Clasificación: Requerimiento PLD, debido a que el oficio hace referencia explícita a materia de prevención de lavado de dinero y a una investigación activa en curso.\n2. Área interna responsable: Área de Cumplimiento.\n3. Reglas de escalamiento o revisión humana aplicables: El expediente debe pasar a revisión humana debido a la ausencia de fecha límite (ya que el requerimiento indica que no se establece una fecha límite específica) y por la presencia de inconsistencias o información contradictoria en el documento.",
+  "documentos_consultados": [
+    "Archivos/politica_clasificacion_v1.0.pdf",
+    "Archivos/procedimiento_pld_v2.1.pdf",
+    "Archivos/matriz_enrutamiento.pdf"
+  ],
+  "fragmentos_utilizados": [
+    "Un requerimiento debe clasificarse como PLD cuando:\n• Haga referencia a prevención de lavado de dinero\n• Solicite información relacionada con operaciones relevantes\n• Solicite información relacionada con operaciones inusuales\n• Solicite información relacionada con operaciones preocupantes\n• Este asociado a investigaciones financieras\n• Haga referencia a actividades vulnerables",
+    "Todo requerimiento clasificado como:\n• PLD\n• Operaciones relevantes\n• Operaciones inusuales\n• Operaciones preocupantes\nDeberá ser canalizado al área de cumplimiento",
+    "Tipo de Requerimiento Área Responsable\n... \nPLD Cumplimiento",
+    "Escalamiento\nCuando exista:\n• Inconsistencia documental\n• Ausencia de fecha límite\n• Información contradictoria\nEl expediente deberá pasar a revisión humana"
+  ],
+  "confidence": 0.95
+}
