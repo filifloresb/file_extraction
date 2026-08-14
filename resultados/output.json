@@ -1,0 +1,101 @@
+{
+  "campos": {
+    "autoridad_emisora": {
+      "valor": "Comisión Nacional Bancaria y de Valores",
+      "confidence": 0.90,
+      "fuente_pagina": 1,
+      "fuente_fragmento": "Comisión Nacional Bancaria y de Valores"
+    },
+    "numero_oficio": {
+      "valor": "DGSPP-2024-/8847",
+      "confidence": 0.80,
+      "fuente_pagina": 1,
+      "fuente_fragmento": "OFICIO No. DGSPP-2024-  /8847"
+    },
+    "tipo_requerimiento": {
+      "valor": "PLD",
+      "confidence": 0.95,
+      "fuente_pagina": 1,
+      "fuente_fragmento": "ASUNTO: Requerimiento de información en materia deprevención de lavado de dinero"
+    },
+    "titular_referido": {
+      "valor": "ROBERTO MARTÍNEZ AGUILAR",
+      "confidence": 0.90,
+      "fuente_pagina": 1,
+      "fuente_fragmento": "Titular: ROBERTO MARTÍNEZ AGUILAR / ROBERTO MARTINEZ AGUILAR"
+    },
+    "fecha_emision": {
+      "valor": "2024-11-14",
+      "confidence": 0.95,
+      "fuente_pagina": 1,
+      "fuente_fragmento": "México, D.F. a 14 de noviembre de 2024"
+    },
+    "fecha_recepcion": {
+      "valor": "2024-11-18",
+      "confidence": 0.95,
+      "fuente_pagina": 1,
+      "fuente_fragmento": "RECIBIDO18 NOV 2024  14:32 hrs"
+    },
+    "urgencia_declarada": {
+      "valor": "alta",
+      "confidence": 0.95,
+      "fuente_pagina": 1,
+      "fuente_fragmento": "considerando la naturaleza URGENTE delpresente requerimiento"
+    },
+    "fecha_limite_respuesta": {
+      "valor": null,
+      "confidence": 0.95,
+      "fuente_pagina": 1,
+      "fuente_fragmento": "No seestablece fecha límite específica en el presente instrumento"
+    },
+    "periodo_solicitado_inicio": {
+      "valor": "2023-01-01",
+      "confidence": 0.95,
+      "fuente_pagina": 1,
+      "fuente_fragmento": "Período de información solicitada: 01 de enero de 2023 al 31 de octubre de 2024"
+    },
+    "periodo_solicitado_fin": {
+      "valor": "2024-10-31",
+      "confidence": 0.95,
+      "fuente_pagina": 1,
+      "fuente_fragmento": "Período de información solicitada: 01 de enero de 2023 al 31 de octubre de 2024"
+    },
+    "rfc_referido": {
+      "valor": "MAAR780512XY2",
+      "confidence": 0.95,
+      "fuente_pagina": 1,
+      "fuente_fragmento": "RFC verificado en sistema: MAAR780512XY2"
+    },
+    "area_destino_respuesta": {
+      "valor": "Dirección General de Supervisión de Procesos Preventivos",
+      "confidence": 0.95,
+      "fuente_pagina": 1,
+      "fuente_fragmento": "La información deberá remitirse de manera física y digital a la Dirección General deSupervisión de Procesos Preventivos"
+    },
+    "correo_contacto": {
+      "valor": "requerimientos.pld@cnbv.gob.mx",
+      "confidence": 0.95,
+      "fuente_pagina": 1,
+      "fuente_fragmento": "requerimientos.pld@cnbv.gob.mx"
+    },
+    "funcionario_firma": {
+      "valor": null,
+      "confidence": 0.30,
+      "fuente_pagina": 1,
+      "fuente_fragmento": "[NOMBRE ILEGIBLE]"
+    },
+    "cargo_funcionario": {
+      "valor": "Subdirector de Verificación de Operaciones",
+      "confidence": 0.90,
+      "fuente_pagina": 1,
+      "fuente_fragmento": "Subdirector de Verificación de Operaciones"
+    }
+  },
+  "alertas": [
+    "Número de oficio con estructura irregular: falta un número/folio antes de '/8847' y hay un espacio en blanco en su lugar (DGSPP-2024-  /8847).",
+    "El nombre del titular presenta variación menor (con y sin acento): 'ROBERTO MARTÍNEZ AGUILAR' vs 'ROBERTO MARTINEZ AGUILAR'; se seleccionó la versión más completa (con acento).",
+    "Urgencia declarada como 'alta' sin que se establezca fecha límite de respuesta explícita."
+  ],
+  "nivel_supervision": "revision_completa",
+  "razon_supervision": "El campo crítico 'numero_oficio' tiene confidence 0.80, por debajo del umbral de 0.85 requerido para campos críticos, debido a la estructura irregular del número de oficio (espacio en blanco antes de '/8847')."
+}
